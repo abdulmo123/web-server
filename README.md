@@ -14,13 +14,13 @@ Sockets
 - act as endpoints in a 2-way communication channel -- so when 2 machines/apps need to talk to each other (over internet or local network), each side of that communication will create a socket
 - software construct that wraps a combination of a protocol (TCP/UDP), an IP address, and a port number - the OS then uses this combo to route messages approriately
 
-![alt text](osi_model.png)
+![alt text](images/osi_model.png)
 
 - Sockets primarly operate at the Transport Layer (Layer 4) in the OSI (Open Systems Interconnection) Model
 - The Application Layer (Layer 7) -- [ex: web browser or backend service] -- calls down to the Socket API asking it to send or receive data
 - The socket then wraps data into TCP or UDP segments, adds some headers, and then sends it to the Network Layer (Layer 3) which deals with the IP routing
 
-![alt text](client-server.png)
+![alt text](images/client-server.png)
 
 - Sockets provides a clean interface between app logic and underlying network stack and shields developer from the complexities of routing, package fragmentation, re-transimission, etc ...
 
@@ -38,7 +38,7 @@ TCP vs UDP
         3. ACK = client sends a final ACK packet to acknowledge the server's SYN ==> TCP CONNECTION ESTABLISHED!
     - TCP used by apps like web browsing, database access, file transfers, emails, etc...
 
-![alt text](tcp.png)
+![alt text](images/tcp.png)
 
 
 - UDP = User Datagram Protocol
@@ -49,7 +49,7 @@ TCP vs UDP
     - faster and more lightweight
     - more ideal for real-time applications like video streaming 
 
-![alt text](tcp_v_udp.png)
+![alt text](images/tcp_v_udp.png)
 
 
 Socket Lifecycle
@@ -66,5 +66,5 @@ Socket Lifecycle
 
 - After communcation ends, client and server are expected to close the socket to free up system resources and prevent memory leaks
 
-![alt text](socket_lifecycle.png)
-![alt text](socket_diagram.png)
+![alt text](images/socket_lifecycle.png)
+![alt text](images/socket_diagram.png)
