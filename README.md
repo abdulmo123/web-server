@@ -67,3 +67,4 @@ Socket Lifecycle
 - After communcation ends, client and server are expected to close the socket to free up system resources and prevent memory leaks
 
 ![alt text](socket_lifecycle.png)
+![alt text](socket_diagram.png)
