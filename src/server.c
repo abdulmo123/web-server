@@ -9,13 +9,15 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <unistd.h>
 #define PORT 8080
 
 int main(int argc, char *argv[]) {
+    char server_msg[256] = "You have reached the server!";
     int server_fd; // socket file descriptor - represents endpoint of communication
     struct sockaddr_in server_addr;
 
-    // create the socket
+    // create server socket
     server_fd = socket(AF_INET, SOCK_STREAM, 0); // init socket for server app
 
     // config socket
@@ -27,7 +29,18 @@ int main(int argc, char *argv[]) {
     bind(server_fd, (struct sockaddr *)&server_addr, sizeof(server_addr));
 
     // listen for connections
-    listen(server_fd, 5);
+    listen(server_fd, 5); // 5 = max len for socket grow
+
+    // client info
+    int client_fd;
+
+    // accept incoming client connections
+    client_fd = accept(server_fd, NULL, NULL);
+
+    // send message to client
+    send(client_fd, server_msg, sizeof(server_msg), 0);
+
+    close(server_fd);
 
     return 0;
 }
